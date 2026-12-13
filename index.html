@@ -17,10 +17,15 @@
 </head>
 <body>
 
-<!-- background ASCII rain -->
+<!-- background ASCII rain (side gutters) -->
 <canvas id="rain" aria-hidden="true"></canvas>
+<!-- foreground fx: cursor trail + ambient glyphs + teardrop ripple -->
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="scanlines" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="rail rail-l" aria-hidden="true"></div>
+<div class="rail rail-r" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
 
 <!-- intro: the teardrop fall + explosion -->
 <div id="intro" aria-hidden="true">
