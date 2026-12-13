@@ -95,7 +95,6 @@
   function finishIntro() {
     if (!intro || intro.classList.contains("done")) return;
     intro.classList.add("done"); document.body.classList.remove("lock");
-    rippleFrom(innerWidth / 2, innerHeight * 0.46);
     setTimeout(() => intro && intro.remove(), 800);
     revealHero();
   }
@@ -188,10 +187,6 @@
       if (pulled) {
         if (shockR === 0) shockC = [mx, my];
         shockR += 11 * dt;
-        const sa = Math.max(0, 1 - shockR / 480);
-        o.lineWidth = 1 + 3 * sa;
-        o.strokeStyle = `rgba(129,237,246,${sa})`; o.beginPath(); o.arc(shockC[0], shockC[1], shockR, 0, 6.2832); o.stroke();
-        o.strokeStyle = `rgba(255,91,208,${sa * 0.8})`; o.beginPath(); o.arc(shockC[0], shockC[1], shockR * 0.6, 0, 6.2832); o.stroke();
         if (flash > 0) { blob(shockC[0], shockC[1], 18 + 90 * (1 - flash), "255,255,255", flash * 0.9); flash -= 0.05 * dt; }
       }
 
