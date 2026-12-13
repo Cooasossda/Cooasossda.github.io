@@ -38,6 +38,7 @@
   <a class="brand" href="#top"><span class="brk">[</span>P4EPM<span class="brk">]</span></a>
   <nav class="links">
     <a href="#work">// work</a>
+    <a href="#process">// process</a>
     <a href="#about">// about</a>
     <a href="#stack">// stack</a>
     <a href="#contact">// contact</a>
@@ -49,6 +50,7 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
+   <div class="hero-left">
     <pre class="banner" aria-label="P4EPM">
  ____   _  _    _____  ____   __  __ 
 |  _ \ | || |  | ____||  _ \ |  \/  |
@@ -57,6 +59,7 @@
 |_|       |_|  |_____||_|    |_|  |_|</pre>
     <p class="tagline" data-decrypt>interface designer &middot; ascii artist &middot; maker of things built from thousands of characters</p>
     <div class="hero-meta">
+      <span class="chip live"><i></i> available for commissions</span>
       <span class="chip">◇ sign-in kits</span>
       <span class="chip">◇ generative ascii</span>
       <span class="chip">◇ ui / motion</span>
@@ -71,9 +74,24 @@
 |
 .</pre>
     </div>
+   </div>
+
+   <!-- live terminal: spinning ascii torus + typing shell -->
+   <div class="hero-right" aria-hidden="true">
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="win-title">~/p4epm — render.exe</span><span class="clock" id="clock">00:00:00</span></div>
+      <pre id="donut"></pre>
+      <div class="term" id="term"></div>
+    </div>
+   </div>
   </section>
 
-  <div class="rule" aria-hidden="true"></div>
+  <!-- ticker -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track"><span>◆ ascii sign-in kits ◆ generative rain ◆ figma systems ◆ motion design ◆ c# preview builds ◆ design tokens ◆ typed, not drawn&nbsp;</span><span>◆ ascii sign-in kits ◆ generative rain ◆ figma systems ◆ motion design ◆ c# preview builds ◆ design tokens ◆ typed, not drawn&nbsp;</span></div>
+    <div class="mq-track rev"><span>P4EPM // LETHAL KIT // DISCORD: @P4EPM // OPEN FOR COMMISSIONS // P4EPM // LETHAL KIT // DISCORD: @P4EPM // OPEN FOR COMMISSIONS //&nbsp;</span><span>P4EPM // LETHAL KIT // DISCORD: @P4EPM // OPEN FOR COMMISSIONS // P4EPM // LETHAL KIT // DISCORD: @P4EPM // OPEN FOR COMMISSIONS //&nbsp;</span></div>
+  </div>
 
   <!-- WORK -->
   <section class="block" id="work">
@@ -148,6 +166,42 @@
         <span class="card-tag">c# / win32</span>
       </article>
     </div>
+
+    <div class="stats">
+      <div class="stat"><b data-count="60">0</b><span>fps frame-capped preview</span></div>
+      <div class="stat"><b data-count="70">0</b><span>glyphs in the shading ramp</span></div>
+      <div class="stat"><b data-count="2">0</b><span>editions — lite &amp; full</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>typed, not drawn</span></div>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- PROCESS -->
+  <section class="block" id="process">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 data-decrypt>process</h2>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+    <ol class="steps">
+      <li class="step"><pre class="step-ico" aria-hidden="true"> . : ;
+ :#@#:
+ ; : .</pre><span class="step-no">01</span><h4>sketch in glyphs</h4>
+        <p>Every piece starts as a character field: density, rhythm and contrast before any pixels.</p></li>
+      <li class="step"><pre class="step-ico" aria-hidden="true">[#][#]
+[#][ ]
+[=][=]</pre><span class="step-no">02</span><h4>build the system</h4>
+        <p>Tokens, components and Figma variables so every panel stays consistent.</p></li>
+      <li class="step"><pre class="step-ico" aria-hidden="true"> ~ &gt;&gt;&gt;
+&gt;&gt;&gt; ~
+ ~ &gt;&gt;&gt;</pre><span class="step-no">03</span><h4>animate</h4>
+        <p>Rain, decode and split effects tuned frame by frame until it feels alive.</p></li>
+      <li class="step"><pre class="step-ico" aria-hidden="true"> ___
+[_v_]
+ |=|</pre><span class="step-no">04</span><h4>ship</h4>
+        <p>Packaged previews, protected builds and editable source for buyers.</p></li>
+    </ol>
   </section>
 
   <div class="rule" aria-hidden="true"></div>
@@ -155,7 +209,7 @@
   <!-- ABOUT -->
   <section class="block" id="about">
     <div class="sec-head">
-      <span class="sec-no">02</span>
+      <span class="sec-no">03</span>
       <h2 data-decrypt>about</h2>
       <span class="sec-line" aria-hidden="true"></span>
     </div>
@@ -187,7 +241,7 @@
   <!-- STACK -->
   <section class="block" id="stack">
     <div class="sec-head">
-      <span class="sec-no">03</span>
+      <span class="sec-no">04</span>
       <h2 data-decrypt>stack</h2>
       <span class="sec-line" aria-hidden="true"></span>
     </div>
@@ -218,12 +272,12 @@
   <!-- CONTACT -->
   <section class="block contact" id="contact">
     <div class="sec-head">
-      <span class="sec-no">04</span>
+      <span class="sec-no">05</span>
       <h2 data-decrypt>contact</h2>
       <span class="sec-line" aria-hidden="true"></span>
     </div>
     <pre class="contact-art" aria-hidden="true">  ______________________________
- |  &gt;_  let's build something   |
+ |  &gt;_  let's build something<span class="cur">&#9608;</span>  |
  |______________________________|</pre>
     <p class="contact-lead">Commissions, kits and collaborations. The fastest way to reach me is Discord.</p>
     <div class="contact-cta">

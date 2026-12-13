@@ -254,8 +254,104 @@
       io.unobserve(e.target);
     });
   }, { threshold: 0.16 });
-  document.querySelectorAll(".block, .project, .card, .rule").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  document.querySelectorAll(".block, .project, .card, .rule, .step, .stat").forEach(el => { el.classList.add("reveal"); io.observe(el); });
   document.querySelectorAll(".stack-col").forEach(el => { el.classList.add("bars-host"); io.observe(el); });
+
+  /* ================= liveliness: donut, terminal, clock, counters, tilt, scramble ================= */
+  // spinning ASCII torus (the classic donut render), only while on screen
+  const donut = document.getElementById("donut");
+  if (donut) {
+    const DW = 70, DH = 30, LUM = ".,-~:;=!*#$@";
+    let A = 1, B = 1, onScreen = true, boost = 0;
+    new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(donut);
+    donut.parentElement.addEventListener("pointermove", () => { boost = Math.min(4, boost + 0.15); });
+    const draw = () => {
+      if (onScreen) {
+        const out = new Array(DW * DH).fill(" "), z = new Float32Array(DW * DH);
+        const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+        for (let j = 0; j < 6.28; j += 0.07) {
+          const ct = Math.cos(j), st = Math.sin(j);
+          for (let i = 0; i < 6.28; i += 0.02) {
+            const sp = Math.sin(i), cp = Math.cos(i), h = ct + 2, D = 1 / (sp * h * sA + st * cA + 5), t = sp * h * cA - st * sA;
+            const x = (DW / 2 + 34 * D * (cp * h * cB - t * sB)) | 0, y = (DH / 2 + 16 * D * (cp * h * sB + t * cB)) | 0;
+            const o = x + DW * y, N = (8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB)) | 0;
+            if (y >= 0 && y < DH && x >= 0 && x < DW && D > z[o]) { z[o] = D; out[o] = LUM[N > 0 ? N : 0]; }
+          }
+        }
+        let s = ""; for (let r = 0; r < DH; r++) s += out.slice(r * DW, r * DW + DW).join("") + "\n";
+        donut.textContent = s;
+        const sp = reduce ? 0 : 1 + boost; A += 0.04 * sp; B += 0.02 * sp; boost *= 0.96;
+      }
+      setTimeout(() => requestAnimationFrame(draw), 33);
+    };
+    draw();
+  }
+
+  // typing terminal
+  const term = document.getElementById("term");
+  if (term) {
+    const script = [
+      ["whoami", "p4epm // interface designer + ascii artist"],
+      ["status", "● open for commissions"],
+      ["ls work/", "lethal-kit/  rain-portraits/  micro-tools/"],
+      ["cat lethal-kit/README", "animated ascii sign-in kit · lite (free) + full"],
+      ["contact --discord", "@p4epm  ->  discord.gg/kTbhTQwBsn"],
+      ["render --torus --fps 30", "ok. spinning above ↑"]
+    ];
+    let li = 0;
+    const lines = [];
+    const paint = (typing) => { term.innerHTML = lines.map(l => `<div class="${l.c}">${l.t}</div>`).join("") + (typing ? "" : '<div class="cmd"><span class="cur"></span></div>'); };
+    const run = async () => {
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      for (;;) {
+        const [cmd, res] = script[li++ % script.length];
+        const line = { c: "cmd", t: "" }; lines.push(line);
+        for (const ch of cmd) { line.t += ch; paint(true); term.lastChild.insertAdjacentHTML("beforeend", '<span class="cur"></span>'); await sleep(reduce ? 0 : rand(45, 110)); }
+        await sleep(250);
+        lines.push({ c: "ok", t: res });
+        while (lines.length > 6) lines.shift();
+        paint(false);
+        await sleep(1700);
+      }
+    };
+    run();
+  }
+
+  // clock
+  const clock = document.getElementById("clock");
+  if (clock) { const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour12: false }); }; tick(); setInterval(tick, 1000); }
+
+  // count-up stats
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 1300), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: 0.5 });
+  document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+
+  // card / step tilt + spotlight
+  if (!reduce) document.querySelectorAll(".card, .step").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%");
+      el.style.transform = `perspective(700px) rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-4px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+
+  // hover scramble on buttons, nav links and card titles
+  if (!reduce) document.querySelectorAll(".btn, .links a, .nav-cta, .card h4, .step h4").forEach(el => {
+    if (el.children.length) return;
+    const orig = el.textContent; let iv = null;
+    el.addEventListener("pointerenter", () => {
+      clearInterval(iv); let f = 0;
+      iv = setInterval(() => {
+        f++; el.textContent = [...orig].map((c, i) => c === " " || i < f ? c : pick(CS)).join("");
+        if (f >= orig.length) { clearInterval(iv); el.textContent = orig; }
+      }, 22);
+    });
+  });
 
   /* scroll progress + year */
   const bar = document.querySelector(".progress i");
