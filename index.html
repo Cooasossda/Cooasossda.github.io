@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LETHAL — ASCII interface design</title>
+<meta name="description" content="Portfolio of LETHAL — ASCII sign-in kits, interface design and interactive rain. Built from thousands of text characters.">
+<meta name="theme-color" content="#040712">
+<meta property="og:title" content="LETHAL — ASCII interface design">
+<meta property="og:description" content="ASCII sign-in kits, interface design and interactive rain.">
+<meta property="og:image" content="assets/cover.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- background ASCII rain -->
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- intro: the teardrop fall + explosion -->
+<div id="intro" aria-hidden="true">
+  <canvas id="drop"></canvas>
+  <button id="skip" type="button">skip &gt;&gt;</button>
+</div>
+
+<!-- top nav -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="brk">[</span>LETHAL<span class="brk">]</span></a>
+  <nav class="links">
+    <a href="#work">// work</a>
+    <a href="#about">// about</a>
+    <a href="#stack">// stack</a>
+    <a href="#contact">// contact</a>
+  </nav>
+  <a class="nav-cta" href="https://discord.gg/kTbhTQwBsn" target="_blank" rel="noopener">&gt;_ hire / buy</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <pre class="banner" aria-label="LETHAL">
+ _     _____ _____ _   _    _    _
+| |   | ____|_   _| | | |  / \  | |
+| |   |  _|   | | | |_| | / _ \ | |
+| |___| |___  | | |  _  |/ ___ \| |___
+|_____|_____| |_| |_| |_/_/   \_\_____|</pre>
+    <p class="tagline" data-decrypt>interface designer &middot; ascii artist &middot; maker of things built from thousands of characters</p>
+    <div class="hero-meta">
+      <span class="chip">◇ sign-in kits</span>
+      <span class="chip">◇ generative ascii</span>
+      <span class="chip">◇ ui / motion</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#work">view work &darr;</a>
+      <a class="btn" href="https://github.com/Cooasossda" target="_blank" rel="noopener">github &nearr;</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>scroll</span>
+      <pre class="drip">|
+|
+.</pre>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- WORK -->
+  <section class="block" id="work">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 data-decrypt>selected work</h2>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+
+    <!-- FEATURED: Lethal Preview UI -->
+    <article class="project featured">
+      <div class="project-body">
+        <div class="tag-row">
+          <span class="tag">featured</span>
+          <span class="tag">design kit</span>
+          <span class="tag">figma + c#</span>
+        </div>
+        <h3>LETHAL — animated ASCII sign-in kit</h3>
+        <p>A neon eye, an ink-blue sign-in panel and a rain portrait built from thousands of text
+        characters. A raindrop crosses the eye, the panel slides in, and the wordmark splits into
+        cyan and pink before it settles. Shipped as editable SVG panels, a Figma desktop generator,
+        design tokens and a Windows preview.</p>
+        <ul class="feat-list">
+          <li>editable SVG panels + design tokens</li>
+          <li>local Figma generator (variables, auto-layout)</li>
+          <li>frame-capped, obfuscated preview build</li>
+          <li>free Lite sample + paid Full edition</li>
+        </ul>
+        <div class="project-cta">
+          <a class="btn btn-solid" href="https://github.com/Cooasossda/LethalPreviewUI" target="_blank" rel="noopener">repository &nearr;</a>
+          <a class="btn" href="https://discord.gg/kTbhTQwBsn" target="_blank" rel="noopener">buy full &nearr;</a>
+        </div>
+      </div>
+
+      <!-- the ONE non-ascii zone: the real preview -->
+      <div class="preview-shell">
+        <div class="preview-bar" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="preview-title">lethal-preview.exe</span>
+        </div>
+        <div class="preview-media">
+          <video src="assets/demo.mp4" poster="assets/panel.png" controls muted loop playsinline preload="metadata"></video>
+        </div>
+        <div class="preview-caption" aria-hidden="true">// live preview — the only pixels that aren't ascii</div>
+      </div>
+    </article>
+
+    <!-- OTHER WORK GRID -->
+    <div class="grid">
+      <article class="card" tabindex="0">
+        <pre class="card-ico" aria-hidden="true">+--+
+|&gt;_|
++--+</pre>
+        <h4>Generative rain</h4>
+        <p>Real-time ASCII portraits and weather built from live character fields.</p>
+        <span class="card-tag">canvas / glsl</span>
+      </article>
+      <article class="card" tabindex="0">
+        <pre class="card-ico" aria-hidden="true"> __
+/  \
+\__/</pre>
+        <h4>UI systems</h4>
+        <p>Design tokens, components and themeable panels that stay in sync with code.</p>
+        <span class="card-tag">figma / tokens</span>
+      </article>
+      <article class="card" tabindex="0">
+        <pre class="card-ico" aria-hidden="true">[#]
+[#]
+[=]</pre>
+        <h4>Micro-tools</h4>
+        <p>Small, sharp utilities and preview builds — packaged and protected.</p>
+        <span class="card-tag">c# / win32</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section class="block" id="about">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 data-decrypt>about</h2>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+    <div class="about-wrap">
+      <pre class="about-art" aria-hidden="true">        .
+       /|
+      / |
+     /  |
+    (   )
+     \ /
+      '
+   . : .
+  drop ─┐
+        └─&gt; impact
+            └─&gt; ripple
+                └─&gt; interface</pre>
+      <div class="about-text">
+        <p data-decrypt>I design interfaces that look like they were typed, not drawn. Everything starts as
+        characters — a field of glyphs that resolves into a face, a panel, a product.</p>
+        <p>I build the whole stack of a small product: the visual design, the Figma system, the motion,
+        and the packaged preview that sells it. Clean type, deliberate color, and a little bit of rain.</p>
+        <p>Currently making and selling ASCII interface kits under the name <strong>LETHAL</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- STACK -->
+  <section class="block" id="stack">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 data-decrypt>stack</h2>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h4>design</h4>
+        <ul class="bars">
+          <li data-level="95"><span>Figma</span><b aria-hidden="true"></b></li>
+          <li data-level="90"><span>UI / UX</span><b aria-hidden="true"></b></li>
+          <li data-level="85"><span>Motion</span><b aria-hidden="true"></b></li>
+          <li data-level="80"><span>Type &amp; color</span><b aria-hidden="true"></b></li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h4>build</h4>
+        <ul class="bars">
+          <li data-level="88"><span>HTML / CSS</span><b aria-hidden="true"></b></li>
+          <li data-level="82"><span>JavaScript / Canvas</span><b aria-hidden="true"></b></li>
+          <li data-level="75"><span>C# / .NET</span><b aria-hidden="true"></b></li>
+          <li data-level="70"><span>SVG / tokens</span><b aria-hidden="true"></b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- CONTACT -->
+  <section class="block contact" id="contact">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2 data-decrypt>contact</h2>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+    <pre class="contact-art" aria-hidden="true">  ______________________________
+ |  &gt;_  let's build something   |
+ |______________________________|</pre>
+    <p class="contact-lead">Commissions, kits and collaborations. The fastest way to reach me is Discord.</p>
+    <div class="contact-cta">
+      <a class="btn btn-discord" href="https://discord.gg/kTbhTQwBsn" target="_blank" rel="noopener">join the discord &middot; @p4epm</a>
+      <a class="btn" href="https://github.com/Cooasossda" target="_blank" rel="noopener">github &nearr;</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">+----------------------------------------------+
+|  LETHAL  //  built from thousands of chars   |
++----------------------------------------------+</pre>
+  <p>&copy; <span id="year"></span> LETHAL &middot; <a href="https://cooasossda.github.io">cooasossda.github.io</a></p>
+</footer>
+
+<script src="js/ascii.js" defer></script>
+</body>
+</html>
